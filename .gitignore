@@ -1,0 +1,25 @@
+# environments / secrets
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+# python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.egg-info/
+# caches and large dumps
+results/cache/
+data/dumps/
+*.nt
+*.ttl
+*.bz2
+*.gz
+*.safetensors
+*.gguf
+# OS
+.DS_Store
+
+# local-only project plan
+docs/PLAN.md

@@ -1,0 +1,57 @@
+{
+  "train": {
+    "all": 408,
+    "valid": 111,
+    "by_category_all": {
+      "simple_fact": 216,
+      "superlative_comparison": 57,
+      "multi_hop": 55,
+      "ask": 37,
+      "other": 23,
+      "count": 17,
+      "aggregation": 3
+    },
+    "by_category_valid": {
+      "simple_fact": 64,
+      "ask": 28,
+      "multi_hop": 12,
+      "superlative_comparison": 5,
+      "count": 2
+    },
+    "by_status": {
+      "partially_overlapping": 111,
+      "identical": 111,
+      "empty": 89,
+      "disjoint": 88,
+      "error": 9
+    }
+  },
+  "test": {
+    "all": 150,
+    "valid": 36,
+    "by_category_all": {
+      "simple_fact": 74,
+      "multi_hop": 27,
+      "other": 18,
+      "superlative_comparison": 17,
+      "count": 8,
+      "ask": 4,
+      "aggregation": 2
+    },
+    "by_category_valid": {
+      "simple_fact": 22,
+      "superlative_comparison": 4,
+      "multi_hop": 4,
+      "count": 2,
+      "other": 2,
+      "ask": 2
+    },
+    "by_status": {
+      "empty": 46,
+      "partially_overlapping": 38,
+      "identical": 36,
+      "disjoint": 29,
+      "error": 1
+    }
+  }
+}
