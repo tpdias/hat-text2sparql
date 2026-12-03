@@ -21,7 +21,7 @@ pip install -r requirements.txt
 ```
 Secrets (API keys) go in `.env` (git-ignored; never commit).
 
-## Reproduce Phases 1–3
+## Reproduce the data analysis and endpoint check
 ```bash
 python -m src.endpoint_check        # ~10-15 min first run (polite 1 req/s, disk-cached in results/cache/); writes results/endpoint_check.csv
 python -m src.make_splits           # writes data/processed/*.jsonl + counts.json
