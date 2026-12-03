@@ -18,7 +18,7 @@ import requests
 
 DBPEDIA = "https://dbpedia.org/sparql"
 DEFAULT_CACHE = Path(__file__).resolve().parents[1] / "results" / "cache" / "endpoint"
-USER_AGENT = "sparky-text2sparql/0.1 (university course project)"
+USER_AGENT = "hat-text2sparql/0.1 (university course project)"
 
 
 class EndpointError(RuntimeError):

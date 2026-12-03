@@ -1,4 +1,4 @@
-# Sparky — Text-to-SPARQL over DBpedia
+# HAT — Text-to-SPARQL over DBpedia
 
 Mini-project for *Language Models and Structured Data* (IP Paris, Prof. M. Alam).
 Translate natural-language questions into SPARQL, run them on DBpedia, and score the returned answers against QALD-9 gold answers.
