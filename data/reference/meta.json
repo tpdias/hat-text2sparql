@@ -1,0 +1,63 @@
+{
+  "endpoint": "https://dbpedia.org/sparql",
+  "splits": {
+    "train": {
+      "total": 408,
+      "status": {
+        "usable": 304,
+        "broken": 95,
+        "needs_review": 9
+      },
+      "reason": {
+        "empty": 89,
+        "error": 1,
+        "ask_flipped": 9,
+        "count_zero": 5
+      },
+      "fixed": 0,
+      "syntax_repaired": 15,
+      "stable_since_2016": 111,
+      "usable_by_category": {
+        "simple_fact": 161,
+        "aggregation": 3,
+        "other": 20,
+        "multi_hop": 33,
+        "superlative_comparison": 48,
+        "count": 11,
+        "ask": 28
+      },
+      "retrieved_at": [
+        "2026-12-05"
+      ]
+    },
+    "test": {
+      "total": 150,
+      "status": {
+        "usable": 99,
+        "broken": 49,
+        "needs_review": 2
+      },
+      "reason": {
+        "empty": 46,
+        "ask_flipped": 2,
+        "count_zero": 2,
+        "error": 1
+      },
+      "fixed": 0,
+      "syntax_repaired": 7,
+      "stable_since_2016": 36,
+      "usable_by_category": {
+        "simple_fact": 50,
+        "superlative_comparison": 14,
+        "multi_hop": 12,
+        "count": 5,
+        "other": 14,
+        "aggregation": 2,
+        "ask": 2
+      },
+      "retrieved_at": [
+        "2026-12-05"
+      ]
+    }
+  }
+}

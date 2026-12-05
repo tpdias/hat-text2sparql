@@ -8,6 +8,7 @@ Long-term goal: an explainable, interactive demo + system paper (T-REX style).
 ```
 data/raw/        untouched downloads (QALD-9 original + course preprocessed)   -> data/README.md
 data/processed/  flat splits, plus "still-valid" splits (gold query still returns gold answers on live DBpedia)
+data/reference/  frozen reference answers from the live endpoint + manual fixes   -> docs/evaluation.md
 src/             package: data loading, SPARQL analysis, endpoint client, endpoint check, split builder
 notebooks/       exploratory analysis (01_data_analysis.ipynb)
 results/         endpoint_check.csv, later: predictions + metrics (results/cache/ is git-ignored)
@@ -27,6 +28,15 @@ python -m src.endpoint_check        # ~10-15 min first run (polite 1 req/s, disk
 python -m src.make_splits           # writes data/processed/*.jsonl + counts.json
 jupyter nbconvert --to notebook --execute --inplace notebooks/01_data_analysis.ipynb   # writes docs/data_analysis.md
 ```
+
+## Evaluation (shared by all approaches)
+```bash
+python -m src.build_reference                                   # frozen reference answers (incremental; data/reference/)
+python -m src.evaluate PRED.jsonl --name my_run --split test    # score predictions {id, query} per line
+python -m src.evaluate --gold-check                             # sanity check: must give F1 = 1.0
+python -m pytest -q                                             # offline tests
+```
+Protocol, metrics and how to fix a broken test question: `docs/evaluation.md`.
 
 ## Notes
 * Gold answers come from the **original** QALD-9 JSON; the course's preprocessed CSV keeps only one answer per question.
