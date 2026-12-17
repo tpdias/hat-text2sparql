@@ -18,8 +18,9 @@ data/dumps/
 *.gz
 *.safetensors
 *.gguf
-# OS
+# OS / IDE
 .DS_Store
+.idea/
 
 # local-only project plan
 docs/PLAN.md
