@@ -34,22 +34,20 @@
     "test": {
       "total": 150,
       "status": {
-        "usable": 126,
-        "broken": 24
+        "usable": 139,
+        "broken": 11
       },
       "reason": {
-        "fact_missing": 7,
-        "empty": 16,
-        "count_zero": 1
+        "fact_missing": 11
       },
-      "fixed": 34,
+      "fixed": 51,
       "syntax_repaired": 6,
       "stable_since_2016": 36,
       "usable_by_category": {
-        "simple_fact": 60,
-        "superlative_comparison": 16,
-        "multi_hop": 20,
-        "count": 7,
+        "simple_fact": 67,
+        "superlative_comparison": 17,
+        "multi_hop": 24,
+        "count": 8,
         "ask": 4,
         "other": 17,
         "aggregation": 2
