@@ -1,0 +1,230 @@
+id,question,category,answertype,stable_since_2016,precision,recall,f1,pred_count,ref_count,error,pred_query,ref_query
+9,Give me all actors starring in movies directed by and starring William Shatner.,other,resource,False,1.0,0.4667,0.6364,7,15,,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT DISTINCT ?uri WHERE { ?film rdf:type dbo:Film ; dbo:director dbr:William_Shatner ; dbo:starring ?uri }",PREFIX dbo: <http://dbpedia.org/ontology/> PREFIX res: <http://dbpedia.org/resource/> PREFIX dbp: <http://dbpedia.org/property/> SELECT DISTINCT ?uri WHERE { ?x dbo:director res:William_Shatner ; dbo:starring res:William_Shatner { ?x dbo:starring ?uri } UNION { ?x dbp:starring ?uri } }
+11,Give me all Danish films.,simple_fact,resource,False,0.0,0.0,0.0,0,129,empty,"PREFIX dbo: <http://dbpedia.org/ontology/>
+SELECT ?uri WHERE { ?uri dbo:country dbo:Denmark }",PREFIX dbo: <http://dbpedia.org/ontology/> PREFIX res: <http://dbpedia.org/resource/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> SELECT DISTINCT ?uri WHERE { ?uri rdf:type dbo:Film ; dbo:country res:Denmark }
+20,Give me the Apollo 14 astronauts.,simple_fact,resource,False,1.0,1.0,1.0,2,2,,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+SELECT DISTINCT ?uri WHERE { ?uri a dbo:Astronaut ; dbo:mission dbr:Apollo_14 }",PREFIX dbo: <http://dbpedia.org/ontology/> PREFIX res: <http://dbpedia.org/resource/> SELECT DISTINCT ?uri WHERE { ?uri dbo:mission res:Apollo_14 }
+21,Who wrote the book The pillars of the Earth?,simple_fact,resource,True,1.0,1.0,1.0,1,1,,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+SELECT DISTINCT ?uri WHERE { dbr:The_Pillars_of_the_Earth dbo:author ?uri }",PREFIX dbo: <http://dbpedia.org/ontology/> PREFIX res: <http://dbpedia.org/resource/> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> SELECT DISTINCT ?uri WHERE { res:The_Pillars_of_the_Earth dbo:author ?uri }
+29,Show me all museums in London.,simple_fact,resource,False,0.0,0.0,0.0,0,70,"HTTP 400: Virtuoso 37000 Error SP030: SPARQL compiler, line 3: syntax error at '&&' before '?uri'
+
+SPARQL query:
+PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+S","PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+SELECT DISTINCT ?uri WHERE { ?uri dbo:location dbr:London && ?uri dbo:wikidataItem ?item }",SELECT DISTINCT ?uri WHERE { ?uri a <http://dbpedia.org/ontology/Museum> ; <http://dbpedia.org/ontology/location> <http://dbpedia.org/resource/London> }
+34,Show me all basketball players that are higher than 2 meters.,superlative_comparison,resource,False,0.0,0.0,0.0,0,5744,"HTTP 400: Virtuoso 37000 Error SP030: SPARQL compiler, line 4: syntax error at '>=' before '""200""'
+
+SPARQL query:
+PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-r","PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?uri WHERE { ?uri rdf:type dbo:BasketballPlayer ; dbo:height ?height . ?height >= ""200""^^xsd:cm } ORDER BY DESC(?height)",SELECT DISTINCT ?uri WHERE { ?uri a <http://dbpedia.org/ontology/BasketballPlayer> ; <http://dbpedia.org/ontology/height> ?n FILTER ( ?n > 2.0 ) }
+35,When was the Statue of Liberty built?,simple_fact,date,True,0.0,0.0,0.0,0,1,empty,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+SELECT ?date WHERE { dbr:Statue_of_Liberty dbo:buildingDate ?date }",SELECT DISTINCT ?date WHERE { <http://dbpedia.org/resource/Statue_of_Liberty> <http://dbpedia.org/property/beginningDate> ?date }
+45,Where do the Red Sox play?,simple_fact,resource,True,0.0,0.0,0.0,0,1,empty,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+SELECT DISTINCT ?uri WHERE { dbr:Red_Sox dbo:homeTeam ?uri }",SELECT DISTINCT ?uri WHERE { <http://dbpedia.org/resource/Boston_Red_Sox> <http://dbpedia.org/property/ballpark> ?uri }
+48,Which bridges cross the Seine?,simple_fact,resource,False,0.0,0.0,0.0,0,44,empty,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+SELECT ?bridge WHERE { dbr:Seine dbo:crosses ?bridge }",SELECT DISTINCT ?uri WHERE { ?uri a <http://dbpedia.org/ontology/Bridge> ; <http://dbpedia.org/ontology/crosses> <http://dbpedia.org/resource/Seine> }
+58,How many airlines are there?,count,number,False,1.0,1.0,1.0,1,1,,"PREFIX dbo: <http://dbpedia.org/ontology/>
+SELECT (COUNT(DISTINCT ?uri) AS ?c) WHERE { ?uri a dbo:Airline }",SELECT (COUNT(DISTINCT ?uri) AS ?c) WHERE { ?uri a <http://dbpedia.org/ontology/Airline> }
+63,In which films directed by Garry Marshall was Julia Roberts starring?,multi_hop,resource,False,1.0,1.0,1.0,4,4,,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT DISTINCT ?uri WHERE { ?uri rdf:type dbo:Film ; dbo:director dbr:Garry_Marshall ; dbo:starring dbr:Julia_Roberts }",SELECT DISTINCT ?uri WHERE { ?uri a <http://dbpedia.org/ontology/Film> ; <http://dbpedia.org/ontology/starring> <http://dbpedia.org/resource/Julia_Roberts> ; <http://dbpedia.org/ontology/director> <http://dbpedia.org/resource/Garry_Marshall> }
+65,What is the highest place of the Urals?,simple_fact,resource,True,0.0,0.0,0.0,0,1,empty,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT DISTINCT ?uri WHERE { ?uri rdf:type dbo:Mountain ; dbo:locatedIn dbr:Ural_Mountains } ORDER BY DESC(?uri) OFFSET 0 LIMIT 1",SELECT DISTINCT ?uri WHERE { <http://dbpedia.org/resource/Ural_Mountains> <http://dbpedia.org/property/highest> ?uri }
+69,Give me all actors who were born in Paris after 1950.,superlative_comparison,resource,False,0.9706,1.0,0.9851,34,33,,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?uri WHERE { ?uri rdf:type dbo:Actor . ?uri dbo:birthPlace dbr:Paris . ?uri dbo:birthDate ?date . FILTER (?date >= '1950-01-01'^^xsd:date) }",SELECT DISTINCT ?uri WHERE { ?uri <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://dbpedia.org/ontology/Actor> . ?uri <http://dbpedia.org/ontology/birthPlace> <http://dbpedia.org/resource/Paris> . ?uri <http://dbpedia.org/ontology/birthDate> ?date . FILTER ( ?date >= xsd:dateTime('1950-12-31T00:00:00Z')) }
+70,Which movies star both Liz Taylor and Richard Burton?,multi_hop,resource,False,0.0,0.0,0.0,0,4,empty,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+SELECT DISTINCT ?uri WHERE { ?uri dbo:starring dbr:Liz_Taylor ; dbo:starring dbr:Richard_Burton }",SELECT DISTINCT ?uri WHERE { ?uri <http://dbpedia.org/ontology/starring> <http://dbpedia.org/resource/Elizabeth_Taylor> ; <http://dbpedia.org/ontology/starring> <http://dbpedia.org/resource/Richard_Burton> }
+72,Which pope succeeded John Paul II?,simple_fact,resource,True,0.0,0.0,0.0,0,1,empty,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+SELECT DISTINCT ?uri WHERE { dbr:John_Paul_II dbo:succeeds ?uri }",SELECT DISTINCT ?uri WHERE { <http://dbpedia.org/resource/Pope_John_Paul_II> <http://dbpedia.org/property/successor> ?uri }
+76,How many museums does Paris have?,simple_fact,resource,False,0.0,0.0,0.0,1,39,,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+SELECT (COUNT(DISTINCT ?uri) AS ?c) WHERE { ?uri a dbo:Museum . { ?uri dbo:location dbr:Paris } }",SELECT DISTINCT ?uri WHERE { ?uri a <http://dbpedia.org/ontology/Museum> ; <http://dbpedia.org/ontology/location> <http://dbpedia.org/resource/Paris> }
+78,Give me all federal chancellors of Germany.,other,resource,False,0.0,0.0,0.0,0,13,empty,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+SELECT DISTINCT ?uri WHERE { dbr:Germany dbo:headOfState ?uri }","SELECT DISTINCT ?uri WHERE { ?uri a <http://dbpedia.org/ontology/Person> . { ?uri <http://dbpedia.org/ontology/office> ""Chancellor of Germany"" } UNION { ?uri <http://dbpedia.org/property/office> <http://dbpedia.org/resource/Chancellor_of_Germany> } }"
+81,To which countries does the Himalayan mountain system extend?,simple_fact,resource,False,0.0,0.0,0.0,0,6,empty,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+SELECT DISTINCT ?uri WHERE { ?uri a dbo:Country ; dbo:naturalFeature dbr:Himalayas }",SELECT DISTINCT ?uri WHERE { <http://dbpedia.org/resource/Himalayas> <http://dbpedia.org/ontology/country> ?uri }
+84,Who produced the most films?,superlative_comparison,resource,False,0.0,0.0,0.0,0,1,"HTTP 400: Virtuoso 37000 Error SP030: SPARQL compiler, line 3: syntax error at '(' before '?film'
+
+SPARQL query:
+PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rd","PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT DISTINCT ?uri WHERE { ?uri rdf:type dbo:Person ; dbo:produced ?film } GROUP BY ?uri ORDER BY COUNT(?film) DESC LIMIT 1",SELECT DISTINCT ?uri WHERE { ?film <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://dbpedia.org/ontology/Film> . ?film <http://dbpedia.org/ontology/producer> ?uri . } ORDER BY DESC(COUNT(?film)) OFFSET 0 LIMIT 1
+102,Which countries adopted the Euro?,other,resource,False,0.0,0.0,0.0,0,53,empty,"PREFIX dbo: <http://dbpedia.org/ontology/>
+SELECT DISTINCT ?uri WHERE { ?uri a dbo:Country ; dbo:currency ?currency . ?currency dbo:sameAs dbo:Euro }","SELECT DISTINCT ?uri WHERE { ?uri a <http://dbpedia.org/ontology/Country> . { ?uri <http://dbpedia.org/ontology/currency> <http://dbpedia.org/resource/Euro> } UNION { ?uri <http://dbpedia.org/property/currencyCode> ""EUR""@en } }"
+116,What airlines are part of the SkyTeam alliance?,other,resource,False,0.0,0.0,0.0,0,43,"HTTP 400: Virtuoso 37000 Error SP030: SPARQL compiler, line 5: syntax error at 'WHERE' before '{'
+
+SPARQL query:
+PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+P","PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX dbc: <http://dbpedia.org/resource/Category:>
+SELECT DISTINCT ?uri WHERE { dct:subject dbc:SkyTeam WHERE { ?uri dbo:alliance dbr:SkyTeam } }",SELECT DISTINCT ?uri WHERE { ?uri a <http://dbpedia.org/ontology/Airline> . { ?uri <http://dbpedia.org/ontology/alliance> <http://dbpedia.org/resource/SkyTeam> } UNION { ?uri <http://dbpedia.org/ontology/Alliance> <http://dbpedia.org/resource/SkyTeam> } }
+124,Which films starring Clint Eastwood did he direct himself?,multi_hop,resource,False,0.0,0.0,0.0,0,23,empty,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+SELECT DISTINCT ?uri WHERE { dbr:Clint_Eastwood dbo:starring ?film . ?film dbo:director ?uri }",SELECT DISTINCT ?uri WHERE { ?uri <http://dbpedia.org/ontology/director> <http://dbpedia.org/resource/Clint_Eastwood> ; <http://dbpedia.org/ontology/starring> <http://dbpedia.org/resource/Clint_Eastwood> }
+133,Which actor was casted in the most movies?,superlative_comparison,resource,False,0.0,0.0,0.0,0,1,"HTTP 400: Virtuoso 37000 Error SP030: SPARQL compiler, line 3: syntax error at '(' before '?film'
+
+SPARQL query:
+PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rd","PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT DISTINCT ?actor WHERE { ?film dbo:director ?actor . ?actor rdf:type dbo:Person } GROUP BY ?actor ORDER BY COUNT(?film) DESC LIMIT 1",SELECT DISTINCT ?uri WHERE { ?uri <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://dbpedia.org/ontology/Actor> . ?f <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://dbpedia.org/ontology/Film> . ?f <http://dbpedia.org/ontology/starring> ?uri . } ORDER BY DESC(COUNT(DISTINCT(?f))) OFFSET 0 LIMIT 1
+134,Which countries have more than two official languages?,aggregation,resource,False,1.0,0.1328,0.2345,87,655,,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbp: <http://dbpedia.org/property/>
+SELECT DISTINCT ?uri WHERE { ?uri a dbo:Country ; dbo:officialLanguage ?lang . { ?uri dbo:officialLanguage ?lang } UNION { ?uri dbp:officialLanguage ?lang } } GROUP BY ?uri HAVING (COUNT(DISTINCT ?lang) > 2)",SELECT DISTINCT ?uri WHERE { ?uri a <http://dbpedia.org/ontology/Country> ; <http://dbpedia.org/ontology/officialLanguage> ?language } GROUP BY ?uri HAVING ( COUNT(?language) > 2 )
+139,Which soccer players were born on Malta?,simple_fact,resource,False,0.2486,1.0,0.3981,346,86,,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+SELECT DISTINCT ?uri WHERE { ?uri dbo:birthPlace dbr:Malta }",SELECT DISTINCT ?uri WHERE { ?uri a <http://dbpedia.org/ontology/SoccerPlayer> ; <http://dbpedia.org/ontology/birthPlace> <http://dbpedia.org/resource/Malta> }
+140,How many politicians graduated from Columbia University?,count,number,False,0.0,0.0,0.0,1,1,,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+SELECT (COUNT(DISTINCT ?uri) AS ?c) WHERE { ?uri a dbo:Politician . ?uri dbo:education ?edu . ?edu dbo:institution dbr:Columbia_University }",SELECT (COUNT(DISTINCT ?uri) AS ?c) WHERE { ?uri <http://dbpedia.org/ontology/profession> <http://dbpedia.org/resource/Politician> ; <http://dbpedia.org/ontology/almaMater> <http://dbpedia.org/resource/Columbia_University> }
+147,In which countries can you pay using the West African CFA franc?,simple_fact,resource,False,1.0,1.0,1.0,21,21,,"PREFIX dbo: <http://dbpedia.org/ontology/>
+SELECT DISTINCT ?uri WHERE { ?uri dbo:currency <http://dbpedia.org/resource/West_African_CFA_franc> }",SELECT DISTINCT ?uri WHERE { ?uri <http://dbpedia.org/ontology/currency> <http://dbpedia.org/resource/West_African_CFA_franc> }
+148,Which holidays are celebrated around the world?,simple_fact,resource,False,0.0,0.0,0.0,0,2219,"HTTP 400: Virtuoso 37000 Error SP030: SPARQL compiler, line 3: syntax error at 'UNION' before '{'
+
+SPARQL query:
+PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-","PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?holiday WHERE { ?holiday rdfs:label ?label . ?holiday dbo:celebratedIn ?country . ?country rdfs:label ""world""@en . FILTER (langMatches(lang(?label), ""en"")) } UNION { ?holiday rdfs:label ?label . ?holiday dbo:celebratedIn ?country . ?country rdfs:label ?countryLabel . FILTER (langMatches(lang(?label), ""en"")) FILTER (regex(?countryLabel, ""world|global"")) } ORDER BY ?label",PREFIX dbo: <http://dbpedia.org/ontology/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> SELECT DISTINCT ?uri WHERE { ?uri rdf:type dbo:Holiday }
+157,How many employees does IBM have?,simple_fact,number,False,0.0,0.0,0.0,0,1,"HTTP 400: Virtuoso 37000 Error SP030: SPARQL compiler, line 2: syntax error at 'UNION' before '{'
+
+SPARQL query:
+PREFIX dbo: <http://dbpedia.org/ontology/>
+SELECT (COUNT(DISTINCT ?uri) AS ?c) WHERE { ","PREFIX dbo: <http://dbpedia.org/ontology/>
+SELECT (COUNT(DISTINCT ?uri) AS ?c) WHERE { ?uri a dbo:Company . ?uri dbo:employeeCount ?count } UNION { ?uri dbo:employeeCount ?count }",SELECT DISTINCT ?number WHERE { <http://dbpedia.org/resource/IBM> <http://dbpedia.org/ontology/numberOfEmployees> ?number }
+182,Give me all films produced by Steven Spielberg with a budget of at least $80 million.,superlative_comparison,resource,False,0.1034,0.4286,0.1667,29,7,,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT DISTINCT ?uri WHERE { ?uri rdf:type dbo:Film ; dbo:producer dbr:Steven_Spielberg ; dbo:budget ?b FILTER ( ?b >= 80000000 ) }",SELECT DISTINCT ?uri WHERE { ?uri <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://dbpedia.org/ontology/Film> . ?uri <http://dbpedia.org/ontology/director> <http://dbpedia.org/resource/Steven_Spielberg> . ?uri <http://dbpedia.org/ontology/budget> ?b . FILTER( xsd:double(?b) >= 8.0E7 ) }
+184,Who produced films starring Natalie Portman?,multi_hop,resource,False,0.0,0.0,0.0,0,71,empty,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+SELECT DISTINCT ?uri WHERE { ?film a dbo:Film ; dbo:starring ?uri ; dbo:producer ?producer . ?uri dbo:starring dbr:Natalie_Portman }",SELECT DISTINCT ?uri WHERE { ?film a <http://dbpedia.org/ontology/Film> ; <http://dbpedia.org/ontology/starring> <http://dbpedia.org/resource/Natalie_Portman> ; <http://dbpedia.org/ontology/producer> ?uri }
+199,Which ingredients do I need for carrot cake?,simple_fact,resource,False,0.0,0.0,0.0,0,5,empty,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+PREFIX dbp: <http://dbpedia.org/property/>
+SELECT DISTINCT ?uri WHERE { ?uri a dbo:Ingredient ; dbp:usedIn dbr:Carrot_Cake }",PREFIX dbo: <http://dbpedia.org/ontology/> PREFIX res: <http://dbpedia.org/resource/> SELECT DISTINCT ?uri WHERE { res:Carrot_cake dbo:ingredient ?uri }
+211,Was Sigmund Freud married?,ask,boolean,True,0.0,0.0,0.0,1,1,,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+ASK WHERE { dbr:Sigmund_Freud dbo:marriage ?uri }",PREFIX dbo: <http://dbpedia.org/ontology/> PREFIX dbr: <http://dbpedia.org/resource/> ASK WHERE { dbr:Sigmund_Freud dbo:spouse ?uri }
+230,how much is the total population of  european union?,simple_fact,number,False,0.0,0.0,0.0,1,1,,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+SELECT (SUM(?pop) AS ?totalPopulation) WHERE { ?uri a dbo:Country ; dbo:countryOf ?uri . ?uri dbo:populationTotal ?pop . ?uri dbo:countryOf ?uri . ?uri dbo:location dbr:European_Union }",PREFIX dbo: <http://dbpedia.org/ontology/> PREFIX dbr: <http://dbpedia.org/resource/> SELECT ?europop WHERE { dbr:European_Union dbo:populationTotal ?europop }
+231,Give me all launch pads operated by NASA.,simple_fact,resource,False,0.0,0.0,0.0,0,12,empty,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+SELECT DISTINCT ?uri WHERE { ?uri dbo:operatedBy dbr:NASA }",PREFIX dbo: <http://dbpedia.org/ontology/> PREFIX res: <http://dbpedia.org/resource/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> SELECT DISTINCT ?uri WHERE { ?uri rdf:type dbo:LaunchPad ; dbo:operator res:NASA }
+234,What is the population of Cairo?,simple_fact,number,False,1.0,1.0,1.0,1,1,,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+SELECT DISTINCT ?num WHERE { dbr:Cairo dbo:populationTotal ?num }",PREFIX dbo: <http://dbpedia.org/ontology/> PREFIX dbr: <http://dbpedia.org/resource/> SELECT ?pop WHERE { dbr:Cairo dbo:populationTotal ?pop }
+238,Who is the author of the interpretation of dreams?,simple_fact,resource,True,0.0,0.0,0.0,0,1,empty,"PREFIX dbo: <http://dbpedia.org/ontology/>
+SELECT DISTINCT ?uri WHERE { ?uri dbo:interpretationOfDreams ?dream . ?dream dbo:author ?uri }",PREFIX dbo: <http://dbpedia.org/ontology/> PREFIX dbr: <http://dbpedia.org/resource/> SELECT ?Author WHERE { dbr:The_Interpretation_of_Dreams dbo:author ?Author }
+245,Was the wife of president Lincoln called Mary?,ask,boolean,True,1.0,1.0,1.0,1,1,,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+ASK WHERE { dbr:Abraham_Lincoln dbo:spouse ?spouse . ?spouse rdfs:label ?name FILTER regex(?name, ""Mary"") }","PREFIX dbo: <http://dbpedia.org/ontology/> PREFIX res: <http://dbpedia.org/resource/> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> ASK WHERE { res:Abraham_Lincoln dbo:spouse ?spouse . ?spouse rdfs:label ?name FILTER regex(?name, ""Mary"") }"
+249,List all the musicals with music by Elton John.,simple_fact,resource,False,0.0,0.0,0.0,0,6,empty,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT DISTINCT ?uri WHERE { ?uri rdf:type dbo:Musical ; dbo:composer dbr:Elton_John }",PREFIX dbo: <http://dbpedia.org/ontology/> PREFIX res: <http://dbpedia.org/resource/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> SELECT DISTINCT ?uri WHERE { ?uri rdf:type dbo:Musical ; dbo:musicBy res:Elton_John }
+262,With how many countries Iran has borders?,superlative_comparison,resource,False,0.0,0.0,0.0,1,8,,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+SELECT (COUNT(DISTINCT ?borderCountry) AS ?count) WHERE { dbr:Iran dbo:border ?borderCountry }",PREFIX dbr: <http://dbpedia.org/resource/> PREFIX dbp: <http://dbpedia.org/property/> SELECT ?border WHERE { dbr:Geography_of_Iran dbp:borders ?border } LIMIT 8
+276,From which region is the Melon de Bourgogne?,simple_fact,resource,False,0.0,0.0,0.0,1,4,,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+SELECT DISTINCT ?region WHERE { dbr:Melon_de_Bourgogne dbo:origin ?region }",PREFIX dbo: <http://dbpedia.org/ontology/> PREFIX res: <http://dbpedia.org/resource/> SELECT DISTINCT ?uri WHERE { res:Melon_de_Bourgogne dbo:wineRegion ?uri }
+280,What is Donald Trump's main business?,simple_fact,resource,False,0.0,0.0,0.0,0,3,empty,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+SELECT DISTINCT ?uri WHERE { dbr:Donald_Trump dbo:business ?uri }",PREFIX dbo: <http://dbpedia.org/ontology/> PREFIX dbr: <http://dbpedia.org/resource/> SELECT ?owner WHERE { ?owner dbo:owner dbr:Donald_Trump }
+282,Which films did Stanley Kubrick direct?,simple_fact,resource,False,0.0,0.0,0.0,0,16,empty,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+SELECT DISTINCT ?uri WHERE { dbr:Stanley_Kubrick dbo:director ?uri }",PREFIX dbo: <http://dbpedia.org/ontology/> PREFIX res: <http://dbpedia.org/resource/> SELECT DISTINCT ?uri WHERE { ?uri dbo:director res:Stanley_Kubrick }
+284,How many inhabitants does the largest city in Canada have?,multi_hop,number,False,0.0,0.0,0.0,0,1,"HTTP 400: Virtuoso 37000 Error SP030: SPARQL compiler, line 3: syntax error at 'OPTIONAL' before '{'
+
+SPARQL query:
+PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/","PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+SELECT (COUNT(DISTINCT ?uri) AS ?c) WHERE { ?uri dbo:country dbr:Canada . ?uri dbo:population ?pop . ?city dbo:city ?uri . ?city dbo:country dbr:Canada . FILTER (?pop > ?pop2) } OPTIONAL { ?uri dbo:population ?pop2 } ORDER BY DESC(?pop) LIMIT 1 GROUP BY ?uri ?pop ?pop2",PREFIX dbo: <http://dbpedia.org/ontology/> PREFIX res: <http://dbpedia.org/resource/> SELECT DISTINCT ?num WHERE { res:Canada dbo:largestCity ?city . ?city dbo:populationTotal ?num }
+291,What is the official language of Suriname?,simple_fact,resource,False,1.0,1.0,1.0,1,1,,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+SELECT DISTINCT ?language WHERE { dbr:Suriname dbo:officialLanguage ?language }",PREFIX dbo: <http://dbpedia.org/ontology/> PREFIX res: <http://dbpedia.org/resource/> SELECT DISTINCT ?uri WHERE { res:Suriname dbo:officialLanguage ?uri }
+301,What is the largest city in Australia?,simple_fact,resource,False,0.0,0.0,0.0,0,2,empty,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+SELECT DISTINCT ?uri WHERE { ?uri a dbo:City ; dbo:locatedInArea dbr:Australia ; dbo:population ?pop } ORDER BY DESC(?pop) OFFSET 0 LIMIT 1",PREFIX dbo: <http://dbpedia.org/ontology/> PREFIX res: <http://dbpedia.org/resource/> SELECT DISTINCT ?uri WHERE { res:Australia dbo:largestCity ?uri }
+303,What form of government is found in South Africa?,simple_fact,resource,False,0.0,0.0,0.0,0,1,empty,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+SELECT DISTINCT ?uri WHERE { dbr:South_Africa dbo:formOfGovernment ?uri }",PREFIX dbo: <http://dbpedia.org/ontology/> PREFIX dbr: <http://dbpedia.org/resource/> SELECT ?uri WHERE { dbr:South_Africa dbo:governmentType ?uri }
+306,Who is the tallest basketball player?,superlative_comparison,resource,False,1.0,1.0,1.0,1,1,,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT DISTINCT ?uri WHERE { ?uri rdf:type dbo:BasketballPlayer ; dbo:height ?height } ORDER BY DESC(?height) OFFSET 0 LIMIT 1",PREFIX dbo: <http://dbpedia.org/ontology/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> SELECT DISTINCT ?uri WHERE { ?uri rdf:type dbo:BasketballPlayer ; dbo:height ?num } ORDER BY DESC(?num) OFFSET 0 LIMIT 1
+308,Did Che Guevara have children?,ask,boolean,True,1.0,1.0,1.0,1,1,,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+ASK WHERE { dbr:Che_Guevara dbo:child ?child }",PREFIX dbo: <http://dbpedia.org/ontology/> PREFIX res: <http://dbpedia.org/resource/> ASK WHERE { res:Che_Guevara dbo:child ?uri }
+310,To which party does the mayor of Paris belong?,multi_hop,resource,True,0.0,0.0,0.0,0,1,"HTTP 400: Virtuoso 37000 Error SP030: SPARQL compiler, line 3: syntax error at '?uri' before '}'
+
+SPARQL query:
+PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+SE","PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+SELECT DISTINCT ?uri WHERE { dbr:Paris dbo:mayor ?mayor ; ?mayor dbo:party ?uri }",PREFIX dbo: <http://dbpedia.org/ontology/> PREFIX res: <http://dbpedia.org/resource/> SELECT DISTINCT ?uri WHERE { res:Paris dbo:mayor ?x . ?x dbo:party ?uri }
+311,Who is the Formula 1 race driver with the most races?,superlative_comparison,resource,False,0.0,0.0,0.0,0,1,empty,"PREFIX dbo: <http://dbpedia.org/ontology/>
+SELECT DISTINCT ?uri WHERE { ?uri a dbo:Formula1Driver ; dbo:totalRaces ?count } ORDER BY DESC(?count) LIMIT 1",PREFIX dbo: <http://dbpedia.org/ontology/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> SELECT DISTINCT ?uri WHERE { ?uri rdf:type dbo:FormulaOneRacer ; dbo:races ?x } ORDER BY DESC(?x) OFFSET 0 LIMIT 1
+313,Give me the birth place of Frank Sinatra.,simple_fact,resource,True,0.0,0.0,0.0,1,1,,"PREFIX dbr: <http://dbpedia.org/resource/>
+PREFIX dbp: <http://dbpedia.org/property/>
+SELECT DISTINCT ?string WHERE { dbr:Frank_Sinatra dbp:birthPlace ?string }",PREFIX dbo: <http://dbpedia.org/ontology/> PREFIX res: <http://dbpedia.org/resource/> SELECT DISTINCT ?place WHERE { res:Frank_Sinatra dbo:birthPlace ?place }
+332,Which city has the least inhabitants?,superlative_comparison,resource,False,0.0,0.0,0.0,1,1,,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbp: <http://dbpedia.org/property/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT DISTINCT ?uri WHERE { ?uri rdf:type dbo:City ; dbp:population ?pop } ORDER BY ASC(?pop) LIMIT 1",PREFIX dbo: <http://dbpedia.org/ontology/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> SELECT DISTINCT ?uri WHERE { ?uri rdf:type dbo:City ; dbo:populationTotal ?pop } ORDER BY ASC(?pop) OFFSET 0 LIMIT 1
+334,Does Neymar play for Real Madrid?,ask,boolean,True,1.0,1.0,1.0,1,1,,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+ASK WHERE { dbr:Neymar dbo:team dbr:Real_Madrid }",PREFIX dbo: <http://dbpedia.org/ontology/> PREFIX res: <http://dbpedia.org/resource/> ASK WHERE { res:Neymar dbo:team <http://dbpedia.org/resource/Real_Madrid_C.F.> }
+351,How many people live in Eurasia?,simple_fact,number,False,0.0,0.0,0.0,1,1,,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+SELECT (COUNT(DISTINCT ?uri) AS ?c) WHERE { ?uri a dbo:Person ; dbo:residence ?location . ?location dbo:country dbr:Eurasia }",PREFIX dbo: <http://dbpedia.org/ontology/> PREFIX res: <http://dbpedia.org/resource/> SELECT DISTINCT ?population WHERE { res:Eurasia dbo:populationTotal ?population }
+358,Is there a video game called Battle Chess?,ask,boolean,True,1.0,1.0,1.0,1,1,,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+ASK WHERE { dbr:Battle_Chess rdf:type dbo:VideoGame }","PREFIX dbo: <http://dbpedia.org/ontology/> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> ASK WHERE { ?uri rdf:type dbo:VideoGame ; rdfs:label ""Battle Chess""@en }"
+376,Is Michelle Obama the wife of Barack Obama?,ask,boolean,True,0.0,0.0,0.0,1,1,,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+ASK WHERE { dbr:Michele_Obama dbo:spouse dbr:Barack_Obama }",PREFIX dbo: <http://dbpedia.org/ontology/> PREFIX res: <http://dbpedia.org/resource/> ASK WHERE { res:Barack_Obama dbo:spouse res:Michelle_Obama }
+380,What is the capital of Canada?,simple_fact,resource,True,1.0,1.0,1.0,1,1,,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+SELECT DISTINCT ?capital WHERE { dbr:Canada dbo:capital ?capital }",PREFIX dbo: <http://dbpedia.org/ontology/> PREFIX res: <http://dbpedia.org/resource/> SELECT DISTINCT ?uri WHERE { res:Canada dbo:capital ?uri }
+383,Show me the book that Muhammad Ali wrote.,simple_fact,resource,True,1.0,1.0,1.0,2,2,,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+SELECT DISTINCT ?uri WHERE { ?uri a dbo:Book ; dbo:author dbr:Muhammad_Ali }",PREFIX dbo: <http://dbpedia.org/ontology/> PREFIX res: <http://dbpedia.org/resource/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> SELECT DISTINCT ?uri WHERE { ?uri rdf:type dbo:Book ; dbo:author res:Muhammad_Ali }
+390,In which films did Julia Roberts as well as Richard Gere play?,multi_hop,resource,True,0.0,0.0,0.0,0,2,empty,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+SELECT DISTINCT ?uri WHERE { ?uri a dbo:Film ; dbo:starring ?actor1 . ?actor1 dbo:starring ?uri . ?actor1 dbo:starring ?actor2 . ?actor2 dbo:starring ?uri . ?actor1 dbo:starring dbr:Julia_Roberts . ?actor2 dbo:starring dbr:Richard_Gere }",PREFIX dbo: <http://dbpedia.org/ontology/> PREFIX res: <http://dbpedia.org/resource/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> SELECT DISTINCT ?uri WHERE { ?uri rdf:type dbo:Film ; dbo:starring res:Julia_Roberts ; dbo:starring res:Richard_Gere }
+413,Who discovered Pluto?,simple_fact,resource,True,0.0,0.0,0.0,0,1,empty,"PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+SELECT DISTINCT ?uri WHERE { ?uri a dbo:Person ; dbo:discovered dbr:Pluto }",PREFIX dbo: <http://dbpedia.org/ontology/> PREFIX dbr: <http://dbpedia.org/resource/> SELECT ?uri WHERE { dbr:Pluto dbo:discoverer ?uri }

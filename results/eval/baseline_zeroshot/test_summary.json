@@ -1,0 +1,148 @@
+{
+  "split": "test",
+  "n_predictions": 150,
+  "all_usable": {
+    "n": 99,
+    "precision": 0.0859,
+    "recall": 0.0909,
+    "qald_f1": 0.0883,
+    "mean_f1": 0.0875,
+    "exact": 0.0808,
+    "error_rate": 0.1919,
+    "empty_rate": 0.6061
+  },
+  "stable_since_2016": {
+    "n": 36,
+    "precision": 0.1528,
+    "recall": 0.1667,
+    "qald_f1": 0.1594,
+    "mean_f1": 0.1574,
+    "exact": 0.1389,
+    "error_rate": 0.1667,
+    "empty_rate": 0.5
+  },
+  "by_category": {
+    "aggregation": {
+      "n": 2,
+      "precision": 0.0,
+      "recall": 0.0,
+      "qald_f1": 0.0,
+      "mean_f1": 0.0,
+      "exact": 0.0,
+      "error_rate": 1.0,
+      "empty_rate": 0.0
+    },
+    "ask": {
+      "n": 2,
+      "precision": 0.0,
+      "recall": 0.0,
+      "qald_f1": 0.0,
+      "mean_f1": 0.0,
+      "exact": 0.0,
+      "error_rate": 0.0,
+      "empty_rate": 0.5
+    },
+    "count": {
+      "n": 5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "qald_f1": 0.0,
+      "mean_f1": 0.0,
+      "exact": 0.0,
+      "error_rate": 0.0,
+      "empty_rate": 0.0
+    },
+    "multi_hop": {
+      "n": 12,
+      "precision": 0.0,
+      "recall": 0.0,
+      "qald_f1": 0.0,
+      "mean_f1": 0.0,
+      "exact": 0.0,
+      "error_rate": 0.1667,
+      "empty_rate": 0.75
+    },
+    "other": {
+      "n": 14,
+      "precision": 0.0714,
+      "recall": 0.0714,
+      "qald_f1": 0.0714,
+      "mean_f1": 0.0714,
+      "exact": 0.0714,
+      "error_rate": 0.0714,
+      "empty_rate": 0.7857
+    },
+    "simple_fact": {
+      "n": 50,
+      "precision": 0.15,
+      "recall": 0.16,
+      "qald_f1": 0.1548,
+      "mean_f1": 0.1533,
+      "exact": 0.14,
+      "error_rate": 0.08,
+      "empty_rate": 0.7
+    },
+    "superlative_comparison": {
+      "n": 14,
+      "precision": 0.0,
+      "recall": 0.0,
+      "qald_f1": 0.0,
+      "mean_f1": 0.0,
+      "exact": 0.0,
+      "error_rate": 0.7143,
+      "empty_rate": 0.2857
+    }
+  },
+  "by_answertype": {
+    "boolean": {
+      "n": 2,
+      "precision": 0.0,
+      "recall": 0.0,
+      "qald_f1": 0.0,
+      "mean_f1": 0.0,
+      "exact": 0.0,
+      "error_rate": 0.0,
+      "empty_rate": 0.5
+    },
+    "date": {
+      "n": 7,
+      "precision": 0.2857,
+      "recall": 0.2857,
+      "qald_f1": 0.2857,
+      "mean_f1": 0.2857,
+      "exact": 0.2857,
+      "error_rate": 0.1429,
+      "empty_rate": 0.5714
+    },
+    "number": {
+      "n": 13,
+      "precision": 0.0769,
+      "recall": 0.0769,
+      "qald_f1": 0.0769,
+      "mean_f1": 0.0769,
+      "exact": 0.0769,
+      "error_rate": 0.0769,
+      "empty_rate": 0.1538
+    },
+    "resource": {
+      "n": 68,
+      "precision": 0.0515,
+      "recall": 0.0588,
+      "qald_f1": 0.0549,
+      "mean_f1": 0.0539,
+      "exact": 0.0441,
+      "error_rate": 0.25,
+      "empty_rate": 0.6912
+    },
+    "string": {
+      "n": 9,
+      "precision": 0.2222,
+      "recall": 0.2222,
+      "qald_f1": 0.2222,
+      "mean_f1": 0.2222,
+      "exact": 0.2222,
+      "error_rate": 0.0,
+      "empty_rate": 0.6667
+    }
+  }
+}
