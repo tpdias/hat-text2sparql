@@ -8,6 +8,8 @@ from __future__ import annotations
 # 4. Separate CAST_FN (xsd:integer/double/float/decimal/date/dateTime) from PREFIXED_NAME
 #    to eliminate lexer conflicts on xsd:* casts.
 # 5. Bound NUMBER / INT digit lengths to prevent runaway digit loops.
+# 6. Allow periods inside names (dbr:John_F._Kennedy). This is a grammar rule and not part of the PREFIXED_NAME regex:
+#    the lexer never backtracks, so in the regex it would forbid a period right after a name ("a dbo:Film. ?x ...").
 SPARQL_GRAMMAR = r"""
 start: select_query | ask_query
 
@@ -37,10 +39,10 @@ pattern_element: triples_block
 
 triples_block: subj_term WS prop_list
 
-subj_term: VAR | PREFIXED_NAME | IRI_REF
+subj_term: VAR | prefixed_name | IRI_REF
 prop_list: pred_obj (WS? ";" WS? pred_obj)* (WS? ";")?
 pred_obj: verb WS obj_list
-verb: "a" | PREFIXED_NAME | IRI_REF | VAR
+verb: "a" | prefixed_name | IRI_REF | VAR
 obj_list: term (WS? "," WS? term)*
 
 optional_pattern: "OPTIONAL" WS? group_graph_pattern
@@ -77,10 +79,13 @@ limit_offset_clause: WS limit_clause (WS offset_clause)?
 limit_clause: "LIMIT" WS INT
 offset_clause: "OFFSET" WS INT
 
-term: VAR | PREFIXED_NAME | IRI_REF | STRING_LITERAL | NUMBER | BOOL
+term: VAR | prefixed_name | IRI_REF | STRING_LITERAL | NUMBER | BOOL
+
+prefixed_name: PREFIXED_NAME ("." NAME_PART)*
 
 VAR: /\?[A-Za-z_][A-Za-z0-9_]*/
 PREFIXED_NAME: /(dbo|dbr|dbp|rdf|rdfs|dct|dbc|foaf|yago|owl|skos|geo):[A-Za-z0-9_'\-\(\),]+/
+NAME_PART: /[A-Za-z0-9_'\-\(\),]+/
 IRI_REF: /<https?:\/\/[^>\s]+>/
 STRING_LITERAL: /"([^"\\]|\\.)*"(@[a-zA-Z]+(-[a-zA-Z0-9]+)?|\^\^(xsd:[A-Za-z0-9_]+|<[^>]+>))?/
               | /'([^'\\]|\\.)*'(@[a-zA-Z]+(-[a-zA-Z0-9]+)?|\^\^(xsd:[A-Za-z0-9_]+|<[^>]+>))?/

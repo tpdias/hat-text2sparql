@@ -38,6 +38,16 @@ python -m pytest -q                                             # offline tests
 ```
 Protocol, metrics and how to fix a broken test question: `docs/evaluation.md`.
 
+## Run the model on a Mac (Apple silicon)
+`src.baseline.run` and `src.self_correction` detect the machine: MLX on a Mac, CUDA on an NVIDIA GPU or Colab (`--backend` overrides).
+```bash
+pip install -r requirements-mlx.txt
+python -m mlx_lm convert --hf-path Qwen/Qwen3-4B-Instruct-2507 --mlx-path results/cache/models/qwen3-4b-4bit -q --q-bits 4   # once, ~8 GB download
+python -m src.baseline.run --mode fewshot_category --k 5 --split dev
+```
+MLX files have `_mlx` in their name. The two backends quantize the model differently, so only compare runs from the same one.
+Self-correction: `docs/self_correction.md`.
+
 ## Notes
 * Gold answers come from the **original** QALD-9 JSON; the course's preprocessed CSV keeps only one answer per question.
 * QALD-9 gold answers are from DBpedia 2016-10; the public endpoint is a much newer release. See `docs/endpoint_check.md` for the endpoint check results.
