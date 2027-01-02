@@ -16,7 +16,7 @@ from tqdm import tqdm
 
 from ..build_reference import load_reference
 from ..data import ROOT
-from .llm import DEFAULT_MODEL, QwenBaselineLLM
+from .backend import BACKENDS, default_backend, load_llm
 from .prompts import (
     build_messages,
     extract_sparql,
@@ -56,7 +56,9 @@ def main() -> None:
     )
     ap.add_argument("--dev-size", type=int, default=60, help="Size of dev split carved from usable train")
     ap.add_argument("--seed", type=int, default=42, help="Random seed for split and few-shot sampling")
-    ap.add_argument("--model", default=DEFAULT_MODEL, help="HuggingFace model ID")
+    ap.add_argument("--backend", choices=BACKENDS, default=default_backend(),
+                    help="'mlx' on an Apple-silicon Mac, 'cuda' on an NVIDIA GPU / Colab (default: detected)")
+    ap.add_argument("--model", help="HuggingFace model ID (cuda) or converted model folder (mlx)")
     ap.add_argument("--max-new-tokens", type=int, default=256, help="Max generated tokens per query")
     ap.add_argument("--limit", type=int, default=0, help="If > 0, only run first N questions (smoke test)")
     ap.add_argument("--out", type=Path, help="Output JSONL path (default: results/predictions/<auto>.jsonl)")
@@ -80,6 +82,8 @@ def main() -> None:
             tag += f"_k{args.k}"
         if args.constrained:
             tag += "_cfg"
+        if args.backend == "mlx":  # never mix the two backends in one file
+            tag += "_mlx"
         tag += f"_{args.split}"
         args.out = PRED_DIR / f"{tag}.jsonl"
 
@@ -90,18 +94,14 @@ def main() -> None:
     done_ids = load_done_ids(args.out)
     remaining = [r for r in targets if r["id"] not in done_ids]
     print(
-        f"Run: mode={args.mode} k={args.k} constrained={args.constrained} split={args.split} "
+        f"Run: backend={args.backend} mode={args.mode} k={args.k} constrained={args.constrained} split={args.split} "
         f"total={len(targets)} remaining={len(remaining)} -> {args.out}"
     )
     if not remaining:
         print("All target questions already completed.")
         return
 
-    llm = QwenBaselineLLM(
-        model_name=args.model,
-        constrained=args.constrained,
-        max_new_tokens=args.max_new_tokens,
-    )
+    llm = load_llm(args.backend, args.constrained, args.max_new_tokens, args.model)
 
     with args.out.open("a", encoding="utf-8", newline="\n") as f:
         for rec in tqdm(remaining, desc=f"{args.mode} ({args.split})"):
@@ -126,6 +126,7 @@ def main() -> None:
                 "mode": args.mode,
                 "k": args.k if args.mode != "zeroshot" else 0,
                 "constrained": args.constrained,
+                "backend": args.backend,
                 "predicted_category": predict_category(rec["question"]),
                 "demo_ids": [e["id"] for e in examples],
             }
